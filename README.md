@@ -114,3 +114,7 @@ tools/trace_walls.py, plan_edits.json
 ```
 
 Další postup, přehled zdrojů a fází viz [PLAN.md](PLAN.md). Co si stáhnout / koupit sám: [STAHNOUT.md](STAHNOUT.md).
+
+## Zdroje
+https://3dwarehouse.sketchup.com/
+https://imgur.com/gallery/frasiers-apartment-unreal-engine-8DJhlRo?utm_source=chatgpt.com
