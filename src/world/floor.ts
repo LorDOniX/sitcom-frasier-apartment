@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { METERS_PER_PX, PLAN_H, PLAN_ORIGIN, PLAN_W, WALL_HEIGHT } from '../config';
 import { LEVELS } from '../levels';
 import { loadPbr } from './materials';
+import { assetUrl } from '../asset-url';
 
 export interface FloorSet {
   group: THREE.Group;
@@ -38,7 +39,7 @@ export function buildFloor(loader: THREE.TextureLoader, maxAniso: number): Floor
   const cz = (PLAN_H / 2 - PLAN_ORIGIN[1]) * METERS_PER_PX;
 
   const loadMask = (url: string) => {
-    const t = loader.load(url);
+    const t = loader.load(assetUrl(url));
     t.generateMipmaps = false;
     t.minFilter = THREE.LinearFilter;
     return t;
@@ -66,7 +67,7 @@ export function buildFloor(loader: THREE.TextureLoader, maxAniso: number): Floor
     return pbr;
   };
 
-  const planTex = loader.load('/pudorys.jpg');
+  const planTex = loader.load(assetUrl('/pudorys.jpg'));
   planTex.colorSpace = THREE.SRGBColorSpace;
   planTex.anisotropy = maxAniso;
 

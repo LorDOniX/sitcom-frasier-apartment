@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { assetUrl } from '../asset-url';
 
 /**
  * Výhled z bytu: fotografie Seattlu z Kerry Parku na výseči válce za balkonem
@@ -81,7 +82,7 @@ export class Skyline {
   private load(mode: Mode, manager?: THREE.LoadingManager) {
     if (this.loading.has(mode)) return;
     this.loading.add(mode);
-    new THREE.ImageLoader(manager).load(PHOTOS[mode].url, (img) => {
+    new THREE.ImageLoader(manager).load(assetUrl(PHOTOS[mode].url), (img) => {
       this.built[mode] = this.build(img, PHOTOS[mode]);
       this.apply();
     });

@@ -13,6 +13,7 @@ import { InfoItem, PianoPlayer, RadioSet } from './actions';
 import { Circuit } from './lighting';
 import { abstractPainting, PropFactory } from './props';
 import { nearestWallFace } from './walls';
+import { assetUrl } from '../asset-url';
 
 /**
  * Položka nábytku (src/data/furniture.json).
@@ -91,7 +92,7 @@ export function buildFurniture(
     let p = models.get(name);
     if (!p) {
       const url = /\.(glb|gltf)$/.test(name) ? name : `/models/${name}.glb`;
-      p = gltf.loadAsync(url).then((g) => {
+      p = gltf.loadAsync(assetUrl(url)).then((g) => {
         g.scene.traverse((o) => {
           const mesh = o as THREE.Mesh;
           if (!mesh.isMesh) return;
@@ -233,7 +234,7 @@ function buildPainting(pt: Painting, loader: THREE.TextureLoader, aniso: number)
   const face = nearestWallFace(toWorld(pt.pos));
   if (!face) return g;
   const tex = pt.image
-    ? loader.load(pt.image)
+    ? loader.load(assetUrl(pt.image))
     : new THREE.CanvasTexture(abstractPainting(pt.seed, pt.w / pt.h, pt.style ?? 'abstract'));
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = aniso;

@@ -4,6 +4,7 @@ import furniture from './data/furniture.json';
 import { PLAN_H, PLAN_W } from './config';
 import type { Surface } from './audio';
 import { toPlan, type Px } from './plan';
+import { assetUrl } from './asset-url';
 
 /** Obrysy koberců přes celou místnost (rug s poly ve furniture.json) – kroky po nich znějí jako po koberci. */
 const RUGS = (furniture.items as { kind?: string; poly?: Px[] }[]).filter((i) => i.kind === 'rug' && i.poly).map((i) => i.poly!);
@@ -23,7 +24,7 @@ export class Rooms {
   private pixels: Uint8ClampedArray | null = null;
 
   constructor(loader: THREE.TextureLoader) {
-    loader.load('/rooms.png', (tex) => {
+    loader.load(assetUrl('/rooms.png'), (tex) => {
       const img = tex.image as HTMLImageElement;
       const c = document.createElement('canvas');
       c.width = PLAN_W;

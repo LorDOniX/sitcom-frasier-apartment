@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { assetUrl } from '../asset-url';
 
 /** Sada PBR map z public/textures/<dir>/ (diff, nor, rough – WebP vyrobené z assets/textures přes npm run assets). */
 export interface PbrMaps {
@@ -50,7 +51,7 @@ export function loadPbr(
 ): Partial<PbrMaps> {
   const file = { map: 'diff', normalMap: 'nor', roughnessMap: 'rough' } as const;
   const load = (name: string, srgb: boolean) => {
-    const t = sharedTexture(loader, `/textures/${dir}/${name}.webp`);
+    const t = sharedTexture(loader, assetUrl(`/textures/${dir}/${name}.webp`));
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.copy(repeat);
     t.anisotropy = aniso;

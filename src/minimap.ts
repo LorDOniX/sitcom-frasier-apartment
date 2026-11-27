@@ -1,5 +1,6 @@
 import { PLAN_H, PLAN_W } from './config';
 import { toPlan } from './plan';
+import { assetUrl } from './asset-url';
 
 /** Minimapa: zmenšený půdorys s polohou a směrem pohledu hráče. */
 export class Minimap {
@@ -11,7 +12,7 @@ export class Minimap {
   constructor(private canvas: HTMLCanvasElement) {
     this.ctx = canvas.getContext('2d')!;
     this.img.onload = () => (this.ready = true);
-    this.img.src = '/pudorys.jpg';
+    this.img.src = assetUrl('/pudorys.jpg');
   }
 
   toggle() {

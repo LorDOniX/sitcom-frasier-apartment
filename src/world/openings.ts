@@ -9,6 +9,7 @@ import { markShadows } from '../quality';
 import { boxBetween, pxToM, toWorld, yawFromDir, type Px } from '../plan';
 import type { CollisionWorld, Segment } from '../collision';
 import { floorHeight } from '../levels';
+import { assetUrl } from '../asset-url';
 
 interface DoorDef {
   id: string;
@@ -207,7 +208,7 @@ class HingedDoor implements Interactable {
   /** Vzhled vstupních dveří z modelu (kosočtvercové výplně); krabice křídla zůstane jako neviditelný cíl a kolize. */
   private loadFrontDoor(gltf: GLTFLoader, leaf: THREE.Mesh, leafW: number) {
     gltf
-      .loadAsync('/models/custom/front_door.glb')
+      .loadAsync(assetUrl('/models/custom/front_door.glb'))
       .then((g) => {
         const parts: THREE.Mesh[] = [];
         g.scene.traverse((o) => {
